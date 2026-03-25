@@ -1,38 +1,38 @@
-## Step 1: Review and add dependencies using dependency graph
+## 1단계: 의존성 그래프를 사용하여 의존성 검토 및 추가
 
-**What's the big deal about securing your repository's supply chain?**: With the accelerated use of open source, most projects depend on hundreds of open-source dependencies. This poses a security problem: what if the dependencies you're using are vulnerable? You could be putting your users at risk of a supply chain attack. One of the most important things you can do to protect your supply chain is to patch your vulnerable dependencies and replace any malware.
+**저장소 공급망 보안이 왜 중요한가요?**: 오픈 소스의 사용이 가속화됨에 따라, 대부분의 프로젝트는 수백 개의 오픈 소스 의존성에 의존합니다. 이는 보안 문제를 야기합니다: 사용 중인 의존성에 취약점이 있다면? 공급망 공격의 위험에 사용자를 노출시킬 수 있습니다. 공급망을 보호하기 위해 할 수 있는 가장 중요한 일 중 하나는 취약한 의존성을 패치하고 멀웨어를 대체하는 것입니다.
 
-GitHub offers a range of features to help you understand the dependencies in your environment, know about vulnerabilities in those dependencies, and patch them. The supply chain features on GitHub are:
+GitHub는 환경의 의존성을 이해하고, 해당 의존성의 취약점을 파악하고, 패치하는 데 도움이 되는 다양한 기능을 제공합니다. GitHub의 공급망 기능은 다음과 같습니다:
 
-- Dependency graph
-- Dependency review
-- Dependabot alerts
-- Dependabot updates
-  - Dependabot security updates
-  - Dependabot version updates
+- 의존성 그래프
+- 의존성 검토
+- Dependabot 경고
+- Dependabot 업데이트
+  - Dependabot 보안 업데이트
+  - Dependabot 버전 업데이트
 
-**What is a dependency graph**: The dependency graph is a summary of the manifest and lock files stored in a repository and any dependencies that are submitted for the repository using the dependency submission API (beta). For each repository, it shows:
+**의존성 그래프란?**: 의존성 그래프는 저장소에 저장된 매니페스트 및 잠금 파일과 의존성 제출 API(베타)를 사용하여 저장소에 제출된 모든 의존성의 요약입니다. 각 저장소에 대해 다음을 보여줍니다:
 
-- Dependencies, the ecosystems and packages it depends on
-- Dependents, the repositories and packages that depend on it
+- 의존성(Dependencies): 저장소가 의존하는 생태계와 패키지
+- 의존 대상(Dependents): 해당 저장소에 의존하는 저장소와 패키지
 
-### :keyboard: Activity 1.1: Verify that dependency graph is enabled
+### :keyboard: 활동 1.1: 의존성 그래프가 활성화되었는지 확인
 
-**We recommend opening another browser tab to work through the following activities so you can keep these instructions open for reference.**
+**다음 활동을 수행하기 위해 별도의 브라우저 탭을 여는 것을 권장합니다. 이 안내를 참조용으로 계속 열어둘 수 있습니다.**
 
 >[!NOTE]
-> Dependency graph is enabled by default for all new public repositories.
+> 의존성 그래프는 모든 새 공개 저장소에 기본적으로 활성화되어 있습니다.
 
-1. Navigate to the **Settings** tab.
-1. Click **Advanced Security**.
-1. Verify **Dependency Graph** is **Enabled**
+1. **Settings** 탭으로 이동합니다.
+1. **Advanced Security**를 클릭합니다.
+1. **Dependency Graph**가 **Enabled** 상태인지 확인합니다.
 
-### :keyboard: Activity 1.2: Add a new dependency and view your dependency graph
+### :keyboard: 활동 1.2: 새 의존성 추가 및 의존성 그래프 확인
 
-1. Navigate to the **Code** tab and locate the `code/src/AttendeeSite` folder.
-1. Commit the following content on the `main` branch to the `package-lock.json` file as the last item on the `dependencies` map _(after the third to last bracket `}` and before the last two brackets)_
+1. **Code** 탭으로 이동하여 `code/src/AttendeeSite` 폴더를 찾습니다.
+1. `main` 브랜치의 `package-lock.json` 파일에서 `dependencies` 맵의 마지막 항목으로 다음 콘텐츠를 커밋합니다 _(세 번째에서 마지막 닫는 괄호 `}` 뒤, 마지막 두 괄호 앞)_
 
-    > 🪧 **Note:** You can edit and commit the file on github.com directly or hit the `.` key to open the lightweight editor to edit and commit changes.
+    > 🪧 **참고:** github.com에서 직접 파일을 편집하고 커밋하거나, `.` 키를 눌러 경량 편집기를 열어 변경사항을 편집하고 커밋할 수 있습니다.
 
     ```json
     ,
@@ -43,9 +43,9 @@ GitHub offers a range of features to help you understand the dependencies in you
     }
     ```
 
-1. Navigate to the **Insights** tab.
-1. Select **Dependency graph** from the side navigation bar.
-1. Review all the dependencies on the **Dependencies** tab.
-1. Search for `follow-redirects` and review the new dependency you just added.
-   ![Screen Shot showing the "follow-redirects" dependency.](https://user-images.githubusercontent.com/6351798/196288729-734e3319-c5d7-4f35-a19c-676c12f0e27d.png)
-1. With the new dependency added, Mona should already be busy checking your work. Give her a moment and keep watch in the comments. You will see her respond with progress info and the next lesson.
+1. **Insights** 탭으로 이동합니다.
+1. 사이드 탐색바에서 **Dependency graph**를 선택합니다.
+1. **Dependencies** 탭에서 모든 의존성을 확인합니다.
+1. `follow-redirects`를 검색하고 방금 추가한 새 의존성을 확인합니다.
+   ![follow-redirects 의존성을 보여주는 스크린샷](https://user-images.githubusercontent.com/6351798/196288729-734e3319-c5d7-4f35-a19c-676c12f0e27d.png)
+1. 새 의존성이 추가되면, Mona가 이미 작업을 확인하고 있을 것입니다. 잠시 기다리며 댓글을 지켜보세요. 진행 상황과 다음 레슨을 안내받을 수 있습니다.

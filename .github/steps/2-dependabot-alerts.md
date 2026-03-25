@@ -1,47 +1,47 @@
-## Step 2: Enable and view Dependabot alerts
+## 2단계: Dependabot 경고 활성화 및 확인
 
-_Nice work! :tada: You added and viewed a dependency using Dependency graph!_
+_잘하셨습니다! :tada: 의존성 그래프를 사용하여 의존성을 추가하고 확인했습니다!_
 
-Given how many dependencies our repository uses, maintaining them needs to become an automated task. Keeping our code secure is a top priority, so the first thing we need to do is set up a way to be notified when a dependency we are using is vulnerable or malware. We can do this by enabling Dependabot alerts.
+우리 저장소가 얼마나 많은 의존성을 사용하는지를 고려하면, 이를 관리하는 것은 자동화된 작업이 되어야 합니다. 코드 보안은 최우선 과제이므로, 가장 먼저 해야 할 일은 사용 중인 의존성이 취약하거나 멀웨어인 경우 알림을 받을 수 있는 방법을 설정하는 것입니다. Dependabot 경고를 활성화하면 이를 수행할 수 있습니다.
 
-**What are Dependabot alerts?**
+**Dependabot 경고란?**
 
-Dependabot alerts tell you that your code depends on a package that is insecure. These Dependabot alerts reference the [GitHub Advisory Database](https://github.com/advisories), which contains a list of known security vulnerabilities and malware, grouped in two categories: **GitHub reviewed advisories** and **unreviewed advisories**.
+Dependabot 경고는 코드가 안전하지 않은 패키지에 의존하고 있음을 알려줍니다. 이 Dependabot 경고는 [GitHub Advisory Database](https://github.com/advisories)를 참조하며, **GitHub 검토 권고(GitHub reviewed advisories)**와 **미검토 권고(unreviewed advisories)**의 두 가지 카테고리로 분류된 알려진 보안 취약점 및 멀웨어 목록을 포함합니다.
 
-If your code depends on a package that has a security vulnerability, this can cause a range of problems for your project or the people who use it. You should upgrade to a secure version of the package as soon as possible. If your code uses malware, you need to replace the package with a secure alternative.
+코드가 보안 취약점이 있는 패키지에 의존하는 경우, 프로젝트나 사용자에게 다양한 문제를 일으킬 수 있습니다. 가능한 빨리 안전한 버전의 패키지로 업그레이드해야 합니다. 코드가 멀웨어를 사용하는 경우, 안전한 대안으로 패키지를 교체해야 합니다.
 
-Let's try this out with our newly added `follow-redirects` dependency!
+새로 추가한 `follow-redirects` 의존성으로 이를 시도해 봅시다!
 
-### :keyboard: Activity 2.1: View security advisories in the GitHub Advisory Database
+### :keyboard: 활동 2.1: GitHub Advisory Database에서 보안 권고 확인
 
-1. Navigate to [GitHub Advisory Database](https://github.com/advisories).
-1. Type or paste `follow-redirects` into the advisory search box.
-1. Click on any of the advisories that were found to see more information.
-1. You'll see the packages, impact, patches, workaround, and references for the advisory.
+1. [GitHub Advisory Database](https://github.com/advisories)로 이동합니다.
+1. 권고 검색창에 `follow-redirects`를 입력하거나 붙여넣습니다.
+1. 발견된 권고 중 하나를 클릭하여 자세한 정보를 확인합니다.
+1. 권고의 패키지, 영향, 패치, 해결 방법 및 참조를 확인할 수 있습니다.
 
-Notice the long list of advisories for our dependency! This can look scary but it's actually a good thing. It means that our dependency is actively being maintained and patches are being pushed to remove the vulnerability. If we had Dependabot alerts enabled, we could receive alerts when we need to update a dependency and act promptly to secure them.
+의존성에 대한 긴 권고 목록이 보일 것입니다! 무서워 보일 수 있지만 사실 좋은 신호입니다. 의존성이 적극적으로 유지보수되고 있으며 취약점을 제거하기 위한 패치가 푸시되고 있다는 의미입니다. Dependabot 경고를 활성화했다면, 의존성 업데이트가 필요할 때 알림을 받아 신속하게 보안 조치를 취할 수 있습니다.
 
-Let's enable Dependabot alerts on our repository!
+저장소에서 Dependabot 경고를 활성화해 봅시다!
 
-### :keyboard: Activity 2.2: Enable Dependabot alerts
+### :keyboard: 활동 2.2: Dependabot 경고 활성화
 
-1. Navigate to the **Settings** tab.
-1. Display the settings for **Advanced Security**.
-1. **Enable** Dependabot alerts.
-1. **Wait about 60 seconds for Dependabot to check for alerts.**
-1. Navigate to the **Security** tab.
-1. Under "Vulnerability alerts" in the side bar, select **Dependabot** to view a list of the Dependabot alerts for the default branch.
+1. **Settings** 탭으로 이동합니다.
+1. **Advanced Security** 설정을 표시합니다.
+1. Dependabot 경고를 **Enable**합니다.
+1. **Dependabot이 경고를 확인할 때까지 약 60초 기다립니다.**
+1. **Security** 탭으로 이동합니다.
+1. 사이드바의 "Vulnerability alerts" 아래에서 **Dependabot**을 선택하여 기본 브랜치의 Dependabot 경고 목록을 확인합니다.
 
-Dependabot has alerted us to vulnerabilities in the dependencies that we use. We can also use Dependabot to help us address these vulnerabilities by creating pull requests to update the dependency to a safe version.
+Dependabot이 사용 중인 의존성의 취약점을 알려주었습니다. Dependabot을 사용하여 의존성을 안전한 버전으로 업데이트하는 Pull Request를 생성하여 이러한 취약점을 해결할 수도 있습니다.
 
-Let's see how this would work by using Dependabot to create a pull request for one of the alerts!
+Dependabot을 사용하여 경고 중 하나에 대한 Pull Request를 생성하는 방법을 살펴봅시다!
 
-### :keyboard: Activity 2.3: Create a pull request based on a Dependabot alert
+### :keyboard: 활동 2.3: Dependabot 경고를 기반으로 Pull Request 생성
 
-1. In the list of Dependabot alerts, click the "Prototype Pollution in minimist" to display more information.
-1. Click the **Create Dependabot security update** button to create a pull request to update the dependency. This could take up to 2 minutes.
-1. When the pull request is open, the alert page is updated to show a **Review security update** button.
-1. Click the **Review security update** button to display the pull request.
-   - You can view the pull request and **Files changed** tab to review the update.
-1. Navigate back to the **Conversation** tab and merge the pull request.
-1. With the pull request merged, Mona should already be busy checking your work. Give her a moment and keep watch in the comments. You will see her respond with progress info and the next lesson.
+1. Dependabot 경고 목록에서 "Prototype Pollution in minimist"를 클릭하여 자세한 정보를 표시합니다.
+1. **Create Dependabot security update** 버튼을 클릭하여 의존성을 업데이트하는 Pull Request를 생성합니다. 이 작업은 최대 2분이 소요될 수 있습니다.
+1. Pull Request가 열리면, 경고 페이지가 **Review security update** 버튼을 표시하도록 업데이트됩니다.
+1. **Review security update** 버튼을 클릭하여 Pull Request를 표시합니다.
+   - Pull Request와 **Files changed** 탭에서 업데이트를 검토할 수 있습니다.
+1. **Conversation** 탭으로 돌아가 Pull Request를 머지합니다.
+1. Pull Request가 머지되면, Mona가 이미 작업을 확인하고 있을 것입니다. 잠시 기다리며 댓글을 지켜보세요. 진행 상황과 다음 레슨을 안내받을 수 있습니다.
